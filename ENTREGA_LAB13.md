@@ -140,7 +140,7 @@ Las referencias de línea son del archivo original, antes de repararlo.
 | Quitar deja cantidad negativa: 62–66 | `test_remove_more_than_there_is_never_leaves_a_negative_quantity`: quedan `-3`, línea y total negativos en vez de carrito vacío. | Resta sin limitar a cero y solo borra si el resultado es exactamente cero. | Sí si se quitan más unidades de las que había; en API se reproduce con `?qty=5`. |
 | Descuento acumulado: 77–81, 86–95 | `test_applying_the_same_coupon_twice_discounts_once`: descuento `37.80` en vez de `18.90`. | Añade todos los cupones a una lista y suma todos los descuentos. | Sí al hacer doble clic o reintentar la petición de cupón. |
 
-El fallo de seguridad es aceptar el precio del cliente. Ese vector se presenta por la API cuando `add_from_payload` lee `price`; el carrito también expone el argumento directo `price`, pero la manipulación práctica desde una tienda web llega por la petición del cliente.
+**Fallo de seguridad:** confiar en el precio del cliente. **Fallo que se manifiesta en la API:** `add_from_payload` lee el campo `price` del JSON; las pruebas reproducen esa vía enviando un payload HTTP manipulado. El método de dominio original también exponía un argumento `price`, pero el ingreso del dato no confiable desde el navegador ocurre en la frontera de la API.
 
 ## 12. Revisión de seguridad y calidad del original
 
