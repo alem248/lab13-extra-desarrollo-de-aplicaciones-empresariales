@@ -98,9 +98,14 @@ Invoke-RestMethod -Uri 'http://127.0.0.1:8765/api/cart/checkout/' -Method Post -
 Respuestas relevantes:
 
 ```text
-Agregar:   subtotal 39.90, discount 0.00, igv 7.18, total 47.08, HTTP 201
-Cupón:     subtotal 39.90, discount 3.99, igv 6.46, total 42.37, coupon BIENVENIDA10
-Checkout:  subtotal 39.90, discount 3.99, igv 6.46, total 42.37, HTTP 201
+POST /api/cart/items/ — HTTP 201
+{"lines":[{"sku":"MOU-01","name":"Mouse inalámbrico","unit_price":"39.90","qty":1,"line_total":"39.90"}],"coupon":null,"subtotal":"39.90","discount":"0.00","igv":"7.18","total":"47.08"}
+
+POST /api/cart/coupon/ — HTTP 200
+{"lines":[{"sku":"MOU-01","name":"Mouse inalámbrico","unit_price":"39.90","qty":1,"line_total":"39.90"}],"coupon":"BIENVENIDA10","subtotal":"39.90","discount":"3.99","igv":"6.46","total":"42.37"}
+
+POST /api/cart/checkout/ — HTTP 201
+{"lines":[{"sku":"MOU-01","name":"Mouse inalámbrico","unit_price":"39.90","qty":1,"line_total":"39.90"}],"coupon":"BIENVENIDA10","subtotal":"39.90","discount":"3.99","igv":"6.46","total":"42.37"}
 ```
 
 Después se volvió a ejecutar `seed_shop` para dejar la base local con el catálogo fijo original. La suite completa terminó con **67 tests, OK, cero fallos**.
@@ -116,12 +121,12 @@ Antes de reparar la versión IA:
 
 `python manage.py duelo --modo ai` agrupó los 18 casos por archivo:
 
-- `test_api`: 6 — precio negativo enviado por cliente, checkout con stock actualizado (error), agregado sobre stock, quitar de más, doble aplicación del cupón y precio del cliente.
-- `test_audit`: 1 — replay de redondeo.
-- `test_coupons`: 2 — reemplazo de cupón y doble aplicación.
-- `test_lines`: 1 — quitar más unidades que las existentes.
-- `test_stock`: 4 — checkout revalida stock, stock acumulado, stock nunca negativo y dos agregados que no deben superar stock.
-- `test_totals`: 4 — descuentos de `0.105` y `0.845`, IGV de mitad y suma de partes redondeadas.
+- `test_api` (6): `test_a_negative_price_from_the_client_changes_nothing_either`, `test_checkout_when_the_stock_changed_is_409_and_keeps_the_cart` (error), `test_more_than_the_stock_is_409`, `test_remove_more_than_there_is_leaves_no_negative_line`, `test_the_coupon_is_applied_once_even_if_the_client_repeats_it`, `test_the_price_comes_from_the_catalog_not_from_the_client`.
+- `test_audit` (1): `test_replay_of_the_rounding_cart_matches_your_cart`.
+- `test_coupons` (2): `test_a_second_coupon_replaces_the_first`, `test_applying_the_same_coupon_twice_discounts_once`.
+- `test_lines` (1): `test_remove_more_than_there_is_never_leaves_a_negative_quantity`.
+- `test_stock` (4): `test_checkout_checks_the_stock_again`, `test_the_stock_counts_what_is_already_in_the_cart`, `test_the_stock_is_never_negative_after_any_sequence`, `test_two_adds_cannot_get_around_the_stock`.
+- `test_totals` (4): `test_a_discount_of_one_and_a_half_cents`, `test_igv_rounds_half_up`, `test_the_discount_rounds_half_up`, `test_total_is_the_sum_of_its_rounded_parts`.
 
 ## 11. Clasificación de los cinco defectos originales
 
