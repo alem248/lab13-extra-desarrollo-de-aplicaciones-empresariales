@@ -55,7 +55,7 @@ class Cart:
             del self._qty[sku]
             return
         _check_qty(qty)
-        self._qty[sku] -= qty
+        self._qty[sku] = max(0, self._qty[sku] - qty)
         if self._qty[sku] == 0:
             del self._qty[sku]
 
