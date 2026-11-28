@@ -118,6 +118,10 @@ class Cart:
     def checkout(self):
         if not self._qty:
             raise CartError("El carrito está vacío")
+        for sku, qty in self._qty.items():
+            product = self._catalog[sku]
+            if qty > product.stock:
+                raise OutOfStock(f"{sku}: pides {qty} y quedan {product.stock}")
         order = self.summary()
         for sku, qty in self._qty.items():
             self._catalog[sku].stock -= qty
