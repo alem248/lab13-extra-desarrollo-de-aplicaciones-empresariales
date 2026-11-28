@@ -248,4 +248,4 @@ No se delegó el cambio a un agente o subagente independiente. La implementació
 
 ### Cierre Git
 
-Se configuró el autor local como `alem248 <alem248@users.noreply.github.com>`. El repositorio local contiene siete commits nuevos sobre el repositorio base: uno para el carrito del equipo y seis para las correcciones incrementales de `cart_ai`. El destino solicitado es `https://github.com/alem248/lab13-extra-desarrollo-de-aplicaciones-empresariales.git`; la evidencia final del push y el estado del remoto se registra al cerrar el trabajo.
+Se configuró el autor local como `alem248 <alem248@users.noreply.github.com>`. El historial agregado contiene un commit para el carrito del equipo, seis commits para las correcciones incrementales de `cart_ai` y commits para documentar y cerrar la entrega. Los commits de este trabajo se registraron con autor `alem248`. El destino solicitado es `https://github.com/alem248/lab13-extra-desarrollo-de-aplicaciones-empresariales.git`; el push de `main` terminó correctamente y el árbol quedó limpio.
